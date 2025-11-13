@@ -1,21 +1,28 @@
+const { Measurement } = require("./measurement");
+
+
 class Unit{
     constructor(ratio, ratioUnit){
         if (ratioUnit){
             this._baseUnit = ratioUnit._baseUnit
-            this._ratioToTeaspoons = ratio * ratioUnit._ratioToTeaspoons
+            this._ratioToBase = ratio * ratioUnit._ratioToBase
         }
         else {
             this._baseUnit = this
-            this._ratioToTeaspoons = 1
+            this._ratioToBase = 1
         }
     }
 
-    quantityInTeaspoons(quantity){
-        return quantity * this._ratioToTeaspoons;
+    value(quantity){
+        return quantity * this._ratioToBase;
     }
 
     hasSameBaseUnit(other){
         return this._baseUnit === other._baseUnit;
+    }
+
+    getMeasurementInBase(baseQuantity) {
+        return new Measurement(baseQuantity, this._baseUnit)
     }
 }
 
@@ -33,5 +40,8 @@ const FOOT = new Unit(12, INCH)
 const YARD = new Unit(3, FOOT)
 const FURLONG = new Unit(220, YARD)
 const MILE = new Unit(8, FURLONG)
+
+// console.log(new Measurement(1, TEASPOON))
+
 
 module.exports = {TEASPOON, TABLESPOON, OUNCE, CUP, PINT, FOOT, INCH, YARD, FURLONG, MILE}

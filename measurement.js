@@ -1,5 +1,3 @@
-const {TEASPOON, TABLESPOON} = require("./volumes")
-
 class Measurement{
     constructor(quantity, unit){
         this._quantity = quantity;
@@ -7,12 +5,17 @@ class Measurement{
     }
 
     equals(other){
-        return this.quantityInTeaspoons() == other.quantityInTeaspoons()
+        return this.quantityInBase() == other.quantityInBase()
                 && this._unit.hasSameBaseUnit(other._unit);
     }
 
-    quantityInTeaspoons(){
-        return this._unit.quantityInTeaspoons(this._quantity);
+    quantityInBase(){
+        return this._unit.value(this._quantity);
+    }
+
+    add(other) {
+        totalInBase = this.quantityInBase() + other.quantityInBase()
+        return this._unit.getMeasurementInBase(totalInBase);
     }
 }
 
